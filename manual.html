@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Desarrollo de Aplicaciones Móviles</title>
+    <style>
+        /* CSS Elegante Negro para el Manual */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: #1f1f1f;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+        }
+        h1 {
+            color: #4CAF50;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        h2 {
+            color: #81C784;
+            margin-top: 40px;
+            border-left: 4px solid #4CAF50;
+            padding-left: 15px;
+            font-weight: 500;
+        }
+        p {
+            color: #bdbdbd;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+            color: #e0e0e0;
+        }
+        li::before {
+            content: '•';
+            color: #4CAF50;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #333;
+            margin: 30px 0;
+        }
+        .references-section, .version-control {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #2b2b2b;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        .version-control p {
+            font-style: italic;
+            font-size: 0.9em;
+            color: #9e9e9e;
+        }
+        a { color: #81C784; }
+        pre {
+            background:#000;
+            padding:10px;
+            border-radius:8px;
+            white-space:pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📄 MANUAL DE DESARROLLO MÓVIL (24112025)</h1>
+    <p>Este documento describe los fundamentos avanzados para la creación de aplicaciones móviles modernas mediante tecnologías web, herramientas nativas, servicios en la nube y mecanismos de seguridad. Abarca conceptos desde la gestión de sensores hasta la distribución final en plataformas oficiales.</p>
+    <!-- Imagen portada -->
+    <img src="manualdedesarrollo.jpg" alt="Imagen portada" width="300 ">
+
+    <hr>
+
+    <!-- =============================== -->
+    <!-- ⚙ GESTIÓN DE SENSORES          -->
+    <!-- =============================== -->
+    <h2>⚙ GESTIÓN DE SENSORES</h2>
+    <!-- Imagen sensores -->
+     <img src="gestiondesensores.jpg" alt="Imagen portada" width="300 ">
+
+    <p>Los sensores móviles permiten obtener información física del entorno, movimiento y posición del dispositivo. Son fundamentales en aplicaciones de navegación, actividad física, videojuegos, herramientas de productividad y realidad aumentada.</p>
+
+    <h3>📌 Tipos de sensores disponibles en dispositivos móviles</h3>
+    <ul>
+        <li><strong>Acelerómetro:</strong> 
+            Mide aceleración en los ejes X, Y y Z. Permite detectar inclinación, pasos, vibraciones y caídas del dispositivo. Es uno de los sensores más usados en juegos y apps de salud.
+        </li>
+
+        <li><strong>Giroscopio:</strong> 
+            Mide la velocidad de rotación del dispositivo. Fundamental para realidad virtual, estabilización de video, vistas panorámicas y juegos basados en orientación precisa.
+        </li>
+
+        <li><strong>Magnetómetro:</strong> 
+            Funciona como brújula digital detectando el norte magnético. Se combina con el acelerómetro para obtener orientación absoluta.
+        </li>
+
+        <li><strong>Sensor de proximidad:</strong> 
+            Detecta objetos cercanos. Se usa para apagar la pantalla durante llamadas o activar funciones contextuales.
+        </li>
+
+        <li><strong>Sensor de luz ambiental:</strong> 
+            Mide la intensidad de luz. Permite ajustar el brillo automáticamente y optimizar consumo energético.
+        </li>
+
+        <li><strong>GPS:</strong> 
+            Proporciona ubicación, altitud, velocidad y rutas geográficas. Es esencial en apps de mapas, transporte, logística y ejercicios.
+        </li>
+    </ul>
+
+    <h3>📌 Proceso técnico de gestión de sensores</h3>
+    <p>El ciclo completo incluye:</p>
+    <ul>
+        <li><strong>Solicitar permisos:</strong> Debe hacerse antes de acceder a sensores sensibles (ubicación, cámara, micrófono).</li>
+        <li><strong>Registrar listeners:</strong> Código que escucha cambios del sensor.</li>
+        <li><strong>Recepción de valores crudos:</strong> Datos sin procesar enviados constantemente por el hardware.</li>
+        <li><strong>Filtrado:</strong> Aplicar filtros como Low-Pass para eliminar ruido o variaciones bruscas.</li>
+        <li><strong>Interpretación:</strong> Convertir valores a unidades útiles (grados, metros, km/h).</li>
+        <li><strong>Actualización visual:</strong> Mostrar cambios en pantalla, animaciones o posicionamiento.</li>
+    </ul>
+
+    <h3>📌 Ejemplo completo con JavaScript</h3>
+    <pre>
+window.addEventListener("deviceorientation", (event) => {
+    console.log("Rotación Z:", event.alpha);
+    console.log("Inclinación X:", event.beta);
+    console.log("Inclinación Y:", event.gamma);
+});
+    </pre>
+
+    <hr>
+
+    <!-- =============================== -->
+    <!-- 📱 SERVICIOS Y NOTIFICACIONES   -->
+    <!-- =============================== -->
+    <h2>📱 SERVICIOS Y NOTIFICACIONES EN APP</h2>
+    <!-- Imagen notificaciones -->
+  <img src="notificaciones.jpg" alt="Imagen portada" width="300 ">
+
+    <p>Los servicios y notificaciones permiten a las aplicaciones interactuar con el usuario aun cuando la app está cerrada o en segundo plano, manteniendo sincronización, recordatorios, mensajes, tareas automáticas y estado actualizado.</p>
+
+    <h3>📌 Tareas en segundo plano</h3>
+    <p>Se usan para procesos persistentes como:</p>
+    <ul>
+        <li>Sincronización de datos periódica.</li>
+        <li>Actualización silenciosa de contenido.</li>
+        <li>Registro de actividad del usuario.</li>
+        <li>Procesamiento de archivos.</li>
+        <li>Servicios esenciales como GPS o reproducción de música.</li>
+    </ul>
+
+    <h3>🔹 Tipos de servicios</h3>
+    <ul>
+        <li><strong>Service Workers (Web/PWA):</strong> permiten modo offline, red en segundo plano y notificaciones push.</li>
+        <li><strong>Foreground Services:</strong> muestran una notificación permanente porque realizan tareas críticas.</li>
+        <li><strong>WorkManager:</strong> ejecuta trabajos programados robustos aunque el dispositivo reinicie.</li>
+        <li><strong>IntentService / JobService:</strong> tareas cortas o programadas.</li>
+    </ul>
+
+    <h3>📌 Notificaciones</h3>
+    <ul>
+        <li><strong>Locales:</strong> generadas dentro de la app.</li>
+        <li><strong>Push:</strong> llegan desde servidores remotos usando Firebase o APNs.</li>
+        <li><strong>Interactivas:</strong> permiten responder mensajes, abrir funciones específicas o mostrar imágenes.</li>
+        <li><strong>Silenciosas:</strong> actualizan datos sin alertar al usuario.</li>
+    </ul>
+
+    <h3>📌 Proveedores de contenido</h3>
+    <p>Permiten compartir datos entre aplicaciones de forma segura. Usados para:</p>
+    <ul>
+        <li>Contactos</li>
+        <li>Galería de imágenes</li>
+        <li>Documentos y archivos</li>
+    </ul>
+
+    <h3>📌 Servicios de la nube</h3>
+    <ul>
+        <li><strong>Firebase:</strong> autenticación, almacenamiento, base de datos en tiempo real, hosting.</li>
+        <li><strong>AWS Mobile:</strong> Cognito, S3, DynamoDB, Lambda.</li>
+        <li><strong>Google Cloud:</strong> BigQuery, APIs de IA, almacenamiento, mapas.</li>
+    </ul>
+
+    <hr>
+
+    <!-- =============================== -->
+    <!-- 🛠 LIBRERÍAS Y TOOLKITS         -->
+    <!-- =============================== -->
+    <h2>🛠 LIBRERÍAS Y TOOLKITS PARA DESARROLLO MÓVIL</h2>
+    <!-- Imagen toolkits -->
+   <img src="libreria.jpg" alt="Imagen portada" width="300 ">
+
+    <p>Las librerías y toolkits simplifican el desarrollo al proporcionar funciones listas para usar, interfaces modernas y acceso directo a características avanzadas del dispositivo.</p>
+
+    <h3>📌 Frameworks principales</h3>
+    <ul>
+        <li><strong>React Native:</strong> apps nativas con JavaScript y JSX.</li>
+        <li><strong>Flutter:</strong> apps de alto rendimiento usando Dart.</li>
+        <li><strong>Ionic + Capacitor:</strong> apps híbridas con tecnologías web.</li>
+        <li><strong>Apache Cordova:</strong> acceso al hardware mediante JavaScript.</li>
+    </ul>
+
+    <h3>📌 Librerías especializadas</h3>
+    <ul>
+        <li>Axios / Fetch → comunicación HTTP.</li>
+        <li>CryptoJS → cifrado de datos.</li>
+        <li>Chart.js → gráficas dinámicas.</li>
+        <li>Leaflet / Mapbox → mapas interactivos.</li>
+    </ul>
+
+    <hr>
+
+    <!-- =============================== -->
+    <!-- 🐛 DEPURACIÓN Y SEGURIDAD       -->
+    <!-- =============================== -->
+    <h2>🐛 DEPURACIÓN Y SEGURIDAD</h2>
+    <!-- Imagen debugging -->
+    <img src="virus.jpg" alt="Imagen portada" width="300 ">
+
+    <p>Depurar y asegurar una app es esencial para la estabilidad, rendimiento y protección de datos del usuario.</p>
+
+    <h3>📌 Herramientas de depuración</h3>
+    <ul>
+        <li><strong>Chrome DevTools:</strong> logs, red, performance, DOM, memoria.</li>
+        <li><strong>Android Studio Profiler:</strong> CPU, RAM, batería y tráfico de red.</li>
+        <li><strong>ADB (Android Debug Bridge):</strong> consola avanzada para inspección.</li>
+    </ul>
+
+    <h3>📌 Uso de registros del sistema</h3>
+    <pre>
+console.log("Inicio del módulo");
+console.warn("Advertencia: datos incompletos");
+console.error("Error crítico en servidor");
+    </pre>
+
+    <h3>📌 Refactorización</h3>
+    <ul>
+        <li>Eliminar duplicación de código.</li>
+        <li>Modularizar funciones grandes.</li>
+        <li>Mejorar nombres de variables.</li>
+        <li>Optimizar estructuras lógicas.</li>
+    </ul>
+
+    <h3>📌 Seguridad avanzada</h3>
+    <ul>
+        <li><strong>Cifrado:</strong> AES-256, RSA, Hashes SHA.</li>
+        <li><strong>Autenticación:</strong> OAuth 2.0, JWT, biometría.</li>
+        <li><strong>Protección de permisos:</strong> acceso seguro a hardware.</li>
+        <li><strong>Almacenamiento seguro:</strong> KeyStore, Secure Enclave.</li>
+    </ul>
+
+    <hr>
+
+    <!-- =============================== -->
+    <!-- 📦 EMPAQUETADO Y DESPLIEGUE     -->
+    <!-- =============================== -->
+    <h2>📦 EMPAQUETADO Y DESPLIEGUE</h2>
+   <!-- Imagen deployment -->
+    <img src="empaquetado.jpg" alt="Imagen portada" width="300 ">
+
+    <h3>📌 Tipos de empaquetado</h3>
+    <ul>
+        <li><strong>APK:</strong> instalable directo para Android.</li>
+        <li><strong>AAB:</strong> formato requerido por Google Play.</li>
+        <li><strong>IPA:</strong> instalable iOS (requiere certificado Apple).</li>
+        <li><strong>PWA:</strong> aplicaciones web instalables sin tienda.</li>
+    </ul>
+
+    <h3>📌 Herramientas de empaquetado</h3>
+    <ul>
+        <li>Android Studio</li>
+        <li>Xcode</li>
+        <li>Capacitor CLI</li>
+        <li>Cordova CLI</li>
+        <li>Expo CLI</li>
+    </ul>
+
+    <h3>📌 Despliegue</h3>
+    <ul>
+        <li>Google Play Console</li>
+        <li>Apple App Store Connect</li>
+        <li>Firebase Hosting</li>
+        <li>Netlify / Vercel (PWA)</li>
+    </ul>
+
+    <hr>
+
+    <!-- =============================== -->
+    <!-- 🌐 PLATAFORMAS Y DISTRIBUCIÓN   -->
+    <!-- =============================== -->
+    <h2>🌐 PLATAFORMAS Y CANALES DE DISTRIBUCIÓN</h2>
+    <!-- Imagen plataformas -->
+   <img src="plataforma.jpg" alt="Imagen portada" width="300 ">
+    <ul>
+        <li><strong>Google Play Store</strong></li>
+        <li><strong>Apple App Store</strong></li>
+        <li>Huawei AppGallery</li>
+        <li>Amazon AppStore</li>
+    </ul>
+
+    <h3>📌 Canales de distribución</h3>
+    <ul>
+        <li>Público general.</li>
+        <li>Beta (pruebas abiertas).</li>
+        <li>Alpha (pruebas cerradas).</li>
+        <li>Interno (solo equipo de desarrollo).</li>
+        <li>Empresarial (distribución privada).</li>
+    </ul>
+
+    <h3>📌 Escenarios de uso</h3>
+    <ul>
+        <li>Lanzamiento limitado para recopilar retroalimentación.</li>
+        <li>Distribución interna para empresas.</li>
+        <li>Pruebas con usuarios seleccionados antes del lanzamiento público.</li>
+    </ul>
+
+    <hr>
+
+    <!-- =============================== -->
+    <!-- 🔗 REFERENCIAS                  -->
+    <!-- =============================== -->
+    <div class="references-section">
+        <h3>🔗 APARTADO DE REFERENCIAS</h3>
+        <ul>
+            <li>Sensores móviles — https://developer.android.com/guide/topics/sensors/sensors_overview</li>
+            <li>Notificaciones — https://developer.android.com/develop/ui/views/notifications</li>
+            <li>WorkManager — https://developer.android.com/topic/libraries/architecture/workmanager</li>
+            <li>Firebase — https://firebase.google.com/docs</li>
+            <li>Seguridad OWASP — https://owasp.org/www-project-mobile-security/</li>
+            <li>Publicación Play Store — https://support.google.com/googleplay/android-developer/answer/113469</li>
+        </ul>
+    </div>
+
+    <div class="version-control">
+        <h3>CONTROL DE VERSIONES</h3>
+        <p>Pronto tendremos nuevas actualizaciones en este tutorial</p>
+        <p><em>Versión 1.0.0 (27/11/2025) - Denisse - Jonathan</em></p>
+    </div>
+
+</div>
+
+</body>
+</html>

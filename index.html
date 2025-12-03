@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login y Registro para Acceder al Manual</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body class="login-page"> 
+
+<div class="login-container">
+    <h2>🔑 INICIO DE SESIÓN</h2>
+    <form id="login-form">
+        <div>
+            <label for="username">USUARIO:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+            <label for="password">CONTRASEÑA:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit">INGRESAR</button>
+        <p id="error-message"></p>
+    </form>
+    
+    <hr style="margin: 25px 0; border-color: #333;">
+
+    <h2>✍️ REGISTRO</h2>
+    <form id="register-form">
+        <div>
+            <label for="reg-username">NUEVO USUARIO:</label>
+            <input type="text" id="reg-username" name="reg-username" required>
+        </div>
+        <div>
+            <label for="reg-password">NUEVA CONTRASEÑA:</label>
+            <input type="password" id="reg-password" name="reg-password" required>
+        </div>
+        <button type="submit" style="background-color: #2196F3;">REGISTRARSE</button>
+        <p id="register-message" style="text-align: center; margin-top: 15px; font-weight: bold;"></p>
+    </form>
+</div>
+
+<script src="script.js"></script> 
+
+</body>
+</html>
